@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudi Personalitzat - Roman Mediació</title>
+  <style>
+    * { box-sizing: border-box; }
+    body, html { font-family: 'Poppins', sans-serif; background-color: #eaf5ff; color: #003366; margin: 0; padding: 0; }
+
+    .top-bar {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: #ffffff; border-bottom: 1px solid #d9d9d9;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 20px; z-index: 1000;
+    }
+    .top-bar img { height: auto; max-height: 50px; width: auto; object-fit: contain; }
+    .top-bar a {
+      background-color: #007BFF; color: white; text-decoration: none;
+      padding: 10px 16px; border-radius: 6px; font-weight: bold;
+      transition: background-color 0.3s ease; white-space: nowrap;
+    }
+    .top-bar a:hover { background-color: #0056b3; }
+
+    header { background-color: #007BFF; color: white; text-align: center; padding: 110px 20px 40px; }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header p { font-size: 1.2em; }
+
+    form {
+      max-width: 700px; margin: 40px auto; background: white;
+      padding: 30px 40px; border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    label { font-weight: bold; display: block; margin-top: 20px; margin-bottom: 8px; }
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1em;
+    }
+    input[type="checkbox"], input[type="radio"] { margin-right: 8px; }
+    button {
+      background-color: #007BFF; color: white; border: none;
+      padding: 14px 24px; border-radius: 8px; cursor: pointer;
+      font-size: 1.1em; margin-top: 25px; width: 100%;
+    }
+    button:hover { background-color: #0056b3; }
+
+    footer { text-align: center; font-size: 0.85em; color: #555; margin: 40px 20px; }
+    footer a { color: #007BFF; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    #thankyou-message {
+      display: none; text-align: center; background: white; max-width: 700px;
+      margin: 60px auto; padding: 40px 30px; border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); color: #003366;
+    }
+    #thankyou-message h2 { color: #007BFF; margin-bottom: 10px; }
+    #thankyou-message a {
+      display: inline-block; margin-top: 20px; background-color: #007BFF;
+      color: white; text-decoration: none; padding: 12px 24px; border-radius: 6px;
+      font-weight: bold; transition: background-color 0.3s ease;
+    }
+    #thankyou-message a:hover { background-color: #0056b3; }
+
+    @media (max-width: 600px) {
+      .top-bar img { max-height: 40px; }
+      .top-bar a { padding: 8px 12px; font-size: 0.9em; }
+      header h1 { font-size: 1.6em; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <img src="https://i.ibb.co/931nfjVZ/Logo.jpg" alt="Roman Mediació Logo">
+  <a href="https://www.romanmediacion.com">Visita la web principal</a>
+</div>
+
+<header>
+  <h1>Estudi Personalitzat d’Assegurança de Salut</h1>
+  <p>Omple el formulari i rebràs el teu estudi gratuït amb les millors opcions per a tu i la teva família</p>
+</header>
+
+<form id="contact-form" action="https://formspree.io/f/mjvavxyz" method="POST">
+  <label for="polissa">Tens pòlissa de salut actualment?</label>
+  <input type="radio" name="polissa" value="Sí"> Sí
+  <input type="radio" name="polissa" value="No"> No
+
+  <label for="companyia">Si és que sí, amb quina companyia la tens?</label>
+  <input type="text" name="companyia" placeholder="Escriu aquí la companyia actual">
+
+  <label for="edats">Edat dels membres de la teva família que vols assegurar</label>
+  <input type="text" name="edats" placeholder="Exemple: 42, 39, 7, 4">
+
+  <label>Amb quines companyies vols que et faci l’estudi personalitzat?</label>
+  <input type="checkbox" name="companyies" value="Adeslas"> Adeslas<br>
+  <input type="checkbox" name="companyies" value="DKV"> DKV<br>
+  <input type="checkbox" name="companyies" value="MediFiatc"> MediFiatc<br>
+  <input type="checkbox" name="companyies" value="Asisa"> Asisa<br>
+  <input type="checkbox" name="companyies" value="Mutua General de Catalunya"> Mútua General de Catalunya<br>
+  <input type="checkbox" name="companyies" value="Sanitas"> Sanitas<br>
+  <input type="checkbox" name="companyies" value="Altres"> Altres (indica quina): 
+  <input type="text" name="altres" placeholder="Altres companyies">
+
+  <label for="nom">Nom i cognoms</label>
+  <input type="text" name="nom" required placeholder="Escriu el teu nom complet">
+
+  <label for="telefon">Telèfon mòbil</label>
+  <input type="tel" name="telefon" required placeholder="Exemple: 689241852">
+
+  <label for="email">Correu electrònic</label>
+  <input type="email" name="email" required placeholder="Exemple: rafa@romanmediacion.com">
+
+  <button type="submit">Enviar el meu estudi personalitzat</button>
+</form>
+
+<div id="thankyou-message">
+  <h2>Gràcies!</h2>
+  <p>Hem rebut la teva sol·licitud.</p>
+  <p>En breu, rebràs la guia gratuïta amb els típs per escollir la millor assegurança.</p>
+  <a href="https://www.romanmediacion.com">Tornar a la web principal</a>
+</div>
+
+<footer>
+  <p><strong>Informació bàsica sobre protecció de dades:</strong><br>
+  Responsable: <strong>Rafa Román Regalado (Roman Mediació)</strong>.<br>
+  Finalitat: Gestionar la sol·licitud d’informació i oferir estudis personalitzats sobre assegurances de salut.<br>
+  Legitimació: Consentiment de la persona interessada.<br>
+  Destinataris: No es cediran dades a tercers, excepte obligació legal.<br>
+  Drets: Pots accedir, rectificar i suprimir les teves dades escrivint a 
+  <a href="mailto:rafa@romanmediacion.com">rafa@romanmediacion.com</a>.<br>
+  Més informació: <a href="https://www.romanmediacion.com/politica-privacitat">romanmediacion.com/politica-privacitat</a></p>
+</footer>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const thankYou = document.getElementById('thankyou-message');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const response = await fetch(form.action, {
+      method: form.method,
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      form.style.display = 'none';
+      thankYou.style.display = 'block';
+    } else {
+      alert('S\'ha produït un error. Si us plau, torna-ho a intentar més tard.');
+    }
+  });
+</script>
+
+</body>
+</html>
